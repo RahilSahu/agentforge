@@ -1,0 +1,33 @@
+# AgentForge
+
+> AgentForge is a production-pattern multi-agent framework on LangGraph: supervisor routing across specialist agents, LLM-proposed tool calls validated before execution, a human-approval gate for sensitive tools, guardrails on both ends, and a complete execution trace for every run.
+
+## What it does
+
+Most agent demos are one prompt and a prayer. AgentForge implements the parts real deployments need: a supervisor routes each task to a specialist agent (analyst, scribe or ops), plans are deterministic rules by default or LLM-proposed and then validated against the tool registry, sensitive tools pause the graph for human approval before they run, and every run leaves a full trace that answers what the agent actually did.
+
+## Key features
+
+- Pipeline: injection guardrail screen, supervisor routing, deterministic or LLM-proposed planning, tool execution, answer composition with PII redaction
+- Validated tool calls: unknown tools and bad arguments are dropped with a note; the framework falls back to rules whenever the model errors or invents a tool
+- Human-approval gate: tools marked sensitive never run on a model's say-so. The graph pauses via LangGraph interrupts and resumes on an approval or a denial, and the trace records the decision
+- Specialist agents: analyst (safe AST calculator, unit conversion, JSON validation), scribe (text statistics), ops (UTC time and a gated send_report tool)
+- Keyless by default, so everything runs and tests fully offline
+
+## Who it is for
+
+Developers building AI agents who need routing they can debug, tool use they can validate, and an approval gate before anything outward happens.
+
+## Tech stack
+
+Python, LangGraph. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/agentforge
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
